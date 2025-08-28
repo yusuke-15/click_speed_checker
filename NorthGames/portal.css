@@ -1,0 +1,27 @@
+
+a {
+    color: rgb(0, 186, 253);
+}
+
+body{
+}
+
+#main {
+    width:60%;
+    margin: auto;
+    border-left: 5px solid rgb(0, 186, 253);
+    border-right: 5px solid rgb(0, 186, 253);
+}
+
+#title {
+    font-size: 200%;
+    padding: 2%;
+}
+
+.showGames {
+    margin: 1%;
+}
+
+.gameTitle {
+    margin: 1%;
+}

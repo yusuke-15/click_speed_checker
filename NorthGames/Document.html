@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)http://localhost/NorthGames/click.php -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./Document_files/jquery-3.6.0.min.js.ダウンロード"></script>
+    <link rel="stylesheet" href="./Document_files/click.css">
+    <title>Document</title>
+</head>
+<body>
+        <div class="container">
+        <div id="score">1回目：<span id="s1">　　</span>  2回目：<span id="s2">　　</span>  3回目：<span id="s3">　　</span>  4回目：<span id="s4">　　</span>  5回目：<span id="s5"></span></div>
+        <div id="circle">
+        </div>
+        <button id="start">スタート</button>
+    </div>
+    
+    <script>
+        $(function (){
+            var target = false; //targetの表示状況
+            var i = 0;
+            $("#start").on("click",function(){  //スタートボタン押下
+                $("#start").css({'display':'none'});   //スタートボタン削除
+                i = 0;    //回数
+                var startTime = 0;  // 開始時間
+                var endTime = 0;    // 終了時間
+                var timeout;
+                $("span").html("　　");
+                game();
+                
+                function game(){  //ゲーム開始
+                    if(!target){
+                        var randomNum = Math.floor(Math.random() * ((3000 + 1) - 1000)) + 1000;  //乱数作成 最大 最小 最小
+                        var timeout = setTimeout(lateTarget,randomNum);
+                    }else if(i >= 5){
+                        return;
+                    }
+                };
+
+                function lateTarget(){
+                    if(!target){
+                        if(i < 5){ 
+                            $("#circle").append("<img src=〇.png style=width:100px;height:100px;border-radius:50%>"+ i); //ターゲット表示
+                            startTime = performance.now(); // 開始時間
+                            target = true;
+                        }
+                    }
+                };
+
+                $("#circle").on("click",function(){
+                    i++;
+                    if(target){
+                        endTime = performance.now(); // 終了時間
+                        $("#circle").empty();
+                        $("#s"+ i).html(Math.round(((endTime - startTime) / 1000) * 1000) / 1000 + "sec"); // 何ミリ秒かかったかを表示する
+                        target = false;
+                    }else{
+                        clearTimeout(timeout);
+                        $("#s"+ i).html("✕"); // 何ミリ秒かかったかを表示する
+                    }
+                    console.log(i);
+                    game();
+                    if(i >= 5){
+                        $("#start").css({'display':'inline'})
+                        exit;
+                    }
+                }); 
+            });
+            
+        });
+    </script>
+
+</body></html>
